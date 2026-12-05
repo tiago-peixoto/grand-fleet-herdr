@@ -1,0 +1,17 @@
+# Per-repo no-mistakes config.
+# Keys: https://github.com/kunchenguid/no-mistakes/blob/v1.106.1/docs/src/content/docs/reference/repo-config.md
+
+commands:
+  # The same two suites .github/workflows/ci.yml runs.
+  # tests/test_artwork.py needs ImageMagick 7's `magick` on PATH.
+  test: "node --test tests/*.test.js && python3 -m unittest discover -s tests"
+
+test:
+  instructions: |
+    Run tools/install.py and tools/gallery.py only with --app-home set to a fresh `mktemp -d` directory, with HOME and HERDR_APP_HOME also pointing inside it, and delete that directory when done.
+    Never write to an existing Herdr app home, including the default ~/.config/herdr-app; reading one is allowed.
+    Do not run `hc` or `herdr-app`, and do not start, stop, attach to, label, read or switch any Herdr terminal, session, layout or window: they reach the live Herdr server and its fleet panes.
+    Report native rendering, `herdr-app check` and the Grand Fleet Lab checks as untested.
+    You may run `node tools/check-parity.mjs` against the temporary app home, because it only reads files.
+    You may rebuild the prototype with `python3 prototype/flow/build.py` and check it with `python3 prototype/flow/check-browser.py`, opening prototype/index.html from the run worktree with `chrome-devtools-axi newpage` and closing that page afterwards.
+    Never set CHROME_DEVTOOLS_AXI_AUTO_CONNECT, and never touch other browser pages.
